@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <!-- AtigaOS additions -->
+  <project path="device/atiga/sepolicy" name="AtigaOS/device_atiga_sepolicy" />
+  <project path="packages/resources/devicesettings-custom" name="AtigaOS/packages_resources_devicesettings-custom" />
+  <project path="external/motorola/faceunlock" name="AtigaOS/external_motorola_faceunlock" />
+  <project path="external/motorola/faceunlock-res" name="AtigaOS/external_motorola_faceunlock-res" />
+  <project path="hardware/atiga/interfaces" name="AtigaOS/hardware_atiga_interfaces" />
+  <project path="manifest" name="AtigaOS/atiga" />
+  <project path="packages/apps/AccessibilityMenu" name="AtigaOS/packages_apps_AccessibilityMenu" />
+  <project path="packages/apps/AtigaSettings" name="AtigaOS/packages_apps_AtigaSettings" />
+  <project path="packages/apps/Obscura" name="AtigaOS/packages_apps_Obscura" />
+  <!--<project path="packages/apps/SetupWizard" name="AtigaOS/packages_apps_SetupWizard" />-->
+  <project path="packages/apps/TouchGestures" name="AtigaOS/packages_apps_TouchGestures" />
+  <project path="packages/apps/Updates" name="AtigaOS/packages_apps_Updater" />
+  <project path="vendor/aos" name="AtigaOS/vendor_aos" />
+  <project path="vendor/gms" name="AtigaOS/vendor/gms" remote="gitlab" />
+  <project path="vendor/google-customization" name="AtigaOS/vendor/google-customization" remote="gitlab" />
+  <project path="vendor/pixelstyle" name="AtigaOS/vendor/pixelstyle" remote="gitlab" />
+
+  <!-- CodeAurora additions -->
+  <project path="device/qcom/sepolicy" name="AtigaOS/device_qcom_sepolicy" groups="qcom,pdk-qcom" />
+  <project path="device/qcom/sepolicy-legacy" name="AtigaOS/device_qcom_sepolicy" groups="qcom,pdk-qcom" revision="quercia-legacy" />
+  <project path="device/qcom/sepolicy-legacy-um" name="AtigaOS/device_qcom_sepolicy" groups="qcom,pdk-qcom" revision="quercia-legacy-um" />
+  <project path="hardware/qcom-caf/common" name="AtigaOS/hardware_qcom-caf_common" groups="qcom,pdk-qcom" >
+    <!-- add guard for AOSP hardware/qcom dir -->
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <!-- for AOSP sdm845 and sm8150, we override os_pickup.mk -->
+    <linkfile src="os_pickup.mk" dest="hardware/qcom/sdm845/Android.mk" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom/sm8150/Android.mk" />
+    <!-- add guards for CAF repositories -->
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8998/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="vendor/nxp/opensource/pn5xx/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="vendor/nxp/opensource/pn5xx/Android.mk" />
+  </project>
+  <project path="hardware/qcom-caf/msm8998/audio" name="AtigaOS/hardware_qcom_audio" groups="qcom,qcom_audio,pdk-qcom" revision="quercia-caf-msm8998" />
+  <project path="hardware/qcom-caf/msm8998/display" name="AtigaOS/hardware_qcom_display" groups="pdk-qcom,qcom,qcom_display" revision="quercia-caf-msm8998" />
+  <project path="hardware/qcom-caf/msm8998/media" name="AtigaOS/hardware_qcom_media" groups="qcom,pdk-qcom" revision="quercia-caf-msm8998" />
+  <project path="vendor/qcom/opensource/dataservices" name="AtigaOS/vendor_qcom_opensource_dataservices" groups="qcom,pdk-qcom" />
+  <project path="vendor/qcom/opensource/fm-commonsys" name="AtigaOS/vendor_qcom_opensource_fm-commonsys" groups="qcom,qcom_fm" />
+  <project path="vendor/qcom/opensource/power" name="AtigaOS/vendor_qcom_opensource_power" groups="qcom,pdk-qcom" />
+
+</manifest>
