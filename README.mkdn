@@ -1,0 +1,26 @@
+AtigaOS
+=======
+
+Getting started
+---------------
+
+To get started with Android/AtigaOS, you'll need to get
+familiar with [Repo](https://source.android.com/source/using-repo.html) and [Version Control with Git](https://source.android.com/source/version-control.html).
+
+To initialize your local repository using the AtigaOS trees, use a command like this:
+```
+repo init --depth=1 -u https://github.com/AtigaOS/atiga.git -b quercia --git-lfs
+```
+Then to sync up:
+```
+repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j8
+```
+
+To build, use command like this:
+```
+source build/envsetup.sh
+```
+Then start build with this command:
+```
+atforge <device-codename>
+```
