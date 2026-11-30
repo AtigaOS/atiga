@@ -11,12 +11,12 @@
 
   <remote  name="gitlab"
            fetch="https://gitlab.com"
-           revision="refs/tags/aos-quercia_r1" />
+           revision="refs/tags/aos-quercia_r2" />
 
   <remote  name="private"
            fetch="ssh://git@github.com" />
 
-  <default revision="refs/tags/aos-quercia_r1"
+  <default revision="refs/tags/aos-quercia_r2"
            remote="github"
            sync-j="4" />
 
